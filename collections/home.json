@@ -1,0 +1,197 @@
+{
+  "$schema": "../schema/catalog.schema.json",
+  "type": "collection",
+  "version": 2,
+  "id": "home",
+  "name": "Home essentials",
+  "items": [
+    {
+      "id": "linen-bed",
+      "name": "Linen bed",
+      "brand": "Studio",
+      "category": "Beds",
+      "dimensions": {
+        "width": 1.6,
+        "depth": 2,
+        "height": 0.65
+      },
+      "model": {
+        "contentUrl": "../assets/linen-bed.glb",
+        "sha256": "e9057a3e176ae303418f193e97efbbe0ebbb30e7600e8b0d6cab80f6723c5255"
+      },
+      "textures": {
+        "sand": {
+          "contentUrl": "../assets/sand.png",
+          "sha256": "ede15cb34bd6e1f43aa7e7f7f1057cf88442a8384cc27e40d58010c7603cb9f2"
+        },
+        "sea": {
+          "contentUrl": "../assets/sea.png",
+          "sha256": "6de7f605a916b4e2131bd9f61fb233e036ef0d7a9e1bcc1a1c91fda8947e094f"
+        }
+      },
+      "parameters": [
+        {
+          "id": "pillows",
+          "label": "Pillows",
+          "type": "color",
+          "default": "#fffafa",
+          "property": "color",
+          "target": "Pillows"
+        },
+        {
+          "id": "frame",
+          "label": "Frame",
+          "type": "color",
+          "default": "#865e42",
+          "property": "color",
+          "target": "Frame"
+        },
+        {
+          "id": "head",
+          "label": "Pillows at opposite end",
+          "type": "boolean",
+          "default": false,
+          "property": "reverse"
+        },
+        {
+          "id": "weave",
+          "label": "Duvet fabric",
+          "type": "texture",
+          "default": "sand",
+          "property": "map",
+          "choices": [
+            "sea",
+            "sand"
+          ],
+          "target": "Duvet"
+        }
+      ]
+    },
+    {
+      "id": "shelf",
+      "name": "Open bookcase",
+      "brand": "Studio",
+      "category": "Shelving",
+      "dimensions": {
+        "width": 0.9,
+        "depth": 0.4,
+        "height": 1.5
+      },
+      "model": {
+        "contentUrl": "../assets/shelf.glb",
+        "sha256": "2523cb78f0586971dbc5b2b90e8977f0ad0eba8a8659d1aee9d0ca7616728245"
+      },
+      "parameters": [
+        {
+          "id": "finish",
+          "label": "Oak",
+          "type": "color",
+          "default": "#ae7950",
+          "property": "color",
+          "target": "Oak"
+        }
+      ],
+      "placement": {
+        "on": "floor",
+        "surfaces": [
+          {
+            "id": "tier-1",
+            "x": 0,
+            "z": 0,
+            "y": 0.04,
+            "width": 0.93,
+            "depth": 1,
+            "clearance": 0.45
+          },
+          {
+            "id": "tier-2",
+            "x": 0,
+            "z": 0,
+            "y": 0.36,
+            "width": 0.93,
+            "depth": 1,
+            "clearance": 0.45
+          },
+          {
+            "id": "tier-3",
+            "x": 0,
+            "z": 0,
+            "y": 0.68,
+            "width": 0.93,
+            "depth": 1,
+            "clearance": 0.45
+          },
+          {
+            "id": "tier-4",
+            "x": 0,
+            "z": 0,
+            "y": 1,
+            "width": 0.93,
+            "depth": 1,
+            "clearance": 5
+          }
+        ]
+      }
+    },
+    {
+      "id": "lamp",
+      "name": "Reading lamp",
+      "brand": "Studio",
+      "category": "Lights",
+      "dimensions": {
+        "width": 0.19,
+        "depth": 0.19,
+        "height": 0.32
+      },
+      "model": {
+        "contentUrl": "../assets/lamp.glb",
+        "sha256": "0bb88a6cdc4dbab4d45455ae4083eb88c5cb4fe1c86e7dbabe2d661aee15add2"
+      },
+      "kind": "light",
+      "parameters": [
+        {
+          "id": "base",
+          "label": "Metal",
+          "type": "color",
+          "default": "#3b4749",
+          "property": "color",
+          "target": "Metal"
+        }
+      ],
+      "states": [
+        {
+          "id": "power",
+          "label": "Power",
+          "type": "boolean",
+          "default": false,
+          "property": "power",
+          "target": "Shade"
+        }
+      ],
+      "placement": {
+        "on": "surface"
+      }
+    },
+    {
+      "id": "seb",
+      "name": "Seb round marble coffee table",
+      "brand": "Castlery",
+      "sku": "40550282",
+      "storeUrl": "https://www.castlery.com/us/products/seb-round-marble-coffee-table?diameter=0_95m",
+      "category": "Tables",
+      "marketplace": "Castlery",
+      "dimensions": {
+        "width": 0.95,
+        "depth": 0.95,
+        "height": 0.4
+      },
+      "model": {
+        "contentUrl": "../assets/seb.glb",
+        "sha256": "92ef52f02d4be6648d897149096406c2dc8ff92702eba2b26432e29e7dcdc612"
+      },
+      "placement": {
+        "on": "floor"
+      }
+    }
+  ]
+}
