@@ -1,0 +1,544 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Object Catalog 2",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/catalog"
+    },
+    {
+      "$ref": "#/$defs/collection"
+    }
+  ],
+  "$defs": {
+    "catalog": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "const": 2
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "\\S"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-z][a-z0-9_-]*$"
+        },
+        "$schema": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048,
+          "pattern": "\\S"
+        },
+        "type": {
+          "const": "catalog"
+        },
+        "collections": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64,
+                "pattern": "^[a-z][a-z0-9_-]*$"
+              },
+              "path": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512,
+                "pattern": "^[A-Za-z0-9_./-]+\\.(json|toml)$"
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "path"
+            ]
+          },
+          "maxItems": 50,
+          "minItems": 1
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "version",
+        "type",
+        "id",
+        "name",
+        "collections"
+      ]
+    },
+    "collection": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "const": 2
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "\\S"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-z][a-z0-9_-]*$"
+        },
+        "$schema": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048,
+          "pattern": "\\S"
+        },
+        "type": {
+          "const": "collection"
+        },
+        "marketplace": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "\\S"
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/product"
+          },
+          "maxItems": 50,
+          "minItems": 1
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "version",
+        "type",
+        "id",
+        "name",
+        "items"
+      ]
+    },
+    "product": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-z][a-z0-9_-]*$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "\\S"
+        },
+        "sku": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "\\S"
+        },
+        "storeUrl": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048,
+          "pattern": "^https://[^\\s]+$"
+        },
+        "model": {
+          "$ref": "#/$defs/resource"
+        },
+        "dimensions": {
+          "$ref": "#/$defs/dimensions"
+        },
+        "placement": {
+          "$ref": "#/$defs/placement"
+        },
+        "brand": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "\\S"
+        },
+        "category": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "\\S"
+        },
+        "marketplace": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "\\S"
+        },
+        "manufacturer": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "\\S"
+        },
+        "tags": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500,
+          "pattern": "\\S"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500,
+          "pattern": "\\S"
+        },
+        "kind": {
+          "enum": [
+            "furniture",
+            "light",
+            "vehicle",
+            "charger",
+            "marker"
+          ]
+        },
+        "parameters": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/field"
+          },
+          "maxItems": 50,
+          "minItems": 1
+        },
+        "states": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/field"
+          },
+          "maxItems": 50,
+          "minItems": 1
+        },
+        "textures": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[a-z][a-z0-9_-]*$"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/resource"
+          }
+        },
+        "variants": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/variant"
+          },
+          "maxItems": 50,
+          "minItems": 1
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "brand",
+        "category",
+        "dimensions",
+        "model"
+      ]
+    },
+    "variant": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-z][a-z0-9_-]*$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "\\S"
+        },
+        "sku": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "\\S"
+        },
+        "storeUrl": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048,
+          "pattern": "^https://[^\\s]+$"
+        },
+        "model": {
+          "$ref": "#/$defs/resource"
+        },
+        "dimensions": {
+          "$ref": "#/$defs/dimensions"
+        },
+        "placement": {
+          "$ref": "#/$defs/placement"
+        },
+        "values": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[a-z][a-z0-9_-]*$"
+          },
+          "additionalProperties": {
+            "type": [
+              "boolean",
+              "number",
+              "string"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name"
+      ]
+    },
+    "resource": {
+      "type": "object",
+      "properties": {
+        "contentUrl": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096,
+          "pattern": "\\S"
+        },
+        "base64": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 33554432,
+          "pattern": "^[A-Za-z0-9+/=]+$"
+        },
+        "sha256": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "additionalProperties": false,
+      "oneOf": [
+        {
+          "required": [
+            "contentUrl"
+          ]
+        },
+        {
+          "required": [
+            "base64"
+          ]
+        }
+      ]
+    },
+    "field": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-z][a-z0-9_-]*$"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "\\S"
+        },
+        "type": {
+          "enum": [
+            "boolean",
+            "number",
+            "color",
+            "choice",
+            "texture",
+            "string"
+          ]
+        },
+        "default": {
+          "type": [
+            "boolean",
+            "number",
+            "string"
+          ]
+        },
+        "choices": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "\\S"
+          },
+          "maxItems": 50,
+          "minItems": 1
+        },
+        "min": {
+          "type": "number",
+          "minimum": -100000,
+          "maximum": 100000
+        },
+        "max": {
+          "type": "number",
+          "minimum": -100000,
+          "maximum": 100000
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 24,
+          "pattern": "\\S"
+        },
+        "target": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "\\S"
+        },
+        "property": {
+          "enum": [
+            "color",
+            "map",
+            "visible",
+            "reverse",
+            "power",
+            "data"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "label",
+        "type",
+        "default",
+        "property"
+      ]
+    },
+    "dimensions": {
+      "type": "object",
+      "properties": {
+        "width": {
+          "type": "number",
+          "minimum": 0.01,
+          "maximum": 20
+        },
+        "height": {
+          "type": "number",
+          "minimum": 0.01,
+          "maximum": 20
+        },
+        "depth": {
+          "type": "number",
+          "minimum": 0.01,
+          "maximum": 20
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "width",
+        "height",
+        "depth"
+      ]
+    },
+    "placement": {
+      "type": "object",
+      "properties": {
+        "on": {
+          "enum": [
+            "auto",
+            "floor",
+            "surface",
+            "wall",
+            "ceiling"
+          ]
+        },
+        "surfaces": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/surface"
+          },
+          "maxItems": 50,
+          "minItems": 1
+        },
+        "offset": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 20
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "on"
+      ]
+    },
+    "surface": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-z][a-z0-9_-]*$"
+        },
+        "x": {
+          "type": "number",
+          "minimum": -0.5,
+          "maximum": 0.5
+        },
+        "z": {
+          "type": "number",
+          "minimum": -0.5,
+          "maximum": 0.5
+        },
+        "y": {
+          "type": "number",
+          "minimum": 1e-06,
+          "maximum": 1
+        },
+        "width": {
+          "type": "number",
+          "minimum": 1e-06,
+          "maximum": 1
+        },
+        "depth": {
+          "type": "number",
+          "minimum": 1e-06,
+          "maximum": 1
+        },
+        "clearance": {
+          "type": "number",
+          "minimum": 1e-06,
+          "maximum": 20
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "x",
+        "z",
+        "y",
+        "width",
+        "depth"
+      ]
+    }
+  }
+}

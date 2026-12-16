@@ -1,0 +1,17 @@
+#:schema schema/catalog.schema.json
+version = 2
+type = "catalog"
+id = "basic"
+name = "Basic catalog"
+
+[[collections]]
+id = "home"
+path = "collections/home.json"
+
+[[collections]]
+id = "garage"
+path = "collections/garage.json"
+
+[[collections]]
+id = "small"
+path = "examples/book.toml"

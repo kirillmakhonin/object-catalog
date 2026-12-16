@@ -1,0 +1,81 @@
+{
+  "$schema": "../schema/catalog.schema.json",
+  "type": "collection",
+  "version": 2,
+  "id": "garage",
+  "name": "Garage",
+  "items": [
+    {
+      "id": "q5",
+      "name": "Audi Q5",
+      "brand": "Audi",
+      "manufacturer": "Audi AG",
+      "storeUrl": "https://www.audiusa.com/en/models/q5/q5/",
+      "category": "Vehicles",
+      "kind": "vehicle",
+      "description": "Illustrative body styles and approximate dimensions. Demo SKUs.",
+      "dimensions": {
+        "width": 2.14,
+        "depth": 4.68,
+        "height": 1.66
+      },
+      "model": {
+        "contentUrl": "../assets/q5.glb",
+        "sha256": "ccde6d97ea2495a3b64e9e3202fd18167ef5fd84c567ef3c0d72dfdfa524571a"
+      },
+      "parameters": [
+        {
+          "id": "tint",
+          "label": "Finish",
+          "type": "color",
+          "default": "#ffffff",
+          "property": "color",
+          "target": "Finish"
+        }
+      ],
+      "states": [
+        {
+          "id": "fuel",
+          "label": "Fuel level",
+          "type": "number",
+          "default": 70,
+          "property": "data",
+          "min": 0,
+          "max": 100,
+          "unit": "%"
+        },
+        {
+          "id": "service",
+          "label": "Service reminder",
+          "type": "string",
+          "default": "",
+          "property": "data"
+        }
+      ],
+      "variants": [
+        {
+          "id": "suv",
+          "name": "SUV",
+          "sku": "DEMO-Q5-SUV"
+        },
+        {
+          "id": "sportback",
+          "name": "Sportback",
+          "sku": "DEMO-Q5-SB",
+          "dimensions": {
+            "width": 2.14,
+            "height": 1.62,
+            "depth": 4.68
+          },
+          "model": {
+            "contentUrl": "../assets/q5-sportback.glb",
+            "sha256": "887ac46ad27dcf9f7a59d556e925abcc363f0180e2a4fd372b7d08daee0af087"
+          },
+          "values": {
+            "tint": "#c8dfff"
+          }
+        }
+      ]
+    }
+  ]
+}

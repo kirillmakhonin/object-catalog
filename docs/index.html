@@ -1,35 +1,86 @@
 <!doctype html>
 <html lang="en">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https: blob: data:; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
-<title>Object Catalog</title>
-<link rel="stylesheet" href="style.css">
-<header>
-<h1><svg viewBox="0 0 32 32" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 2 30 9v14l-14 7L2 23V9Zm0 28V16L2 9m14 7 14-7M9 5.5l14 7V20l-7 3.5-7-3.5v-7l14-7"/></svg>Object Catalog</h1>
-<form id="open"><input id="url" type="text" required aria-label="Catalog URL" autocomplete="off" placeholder="Paste a JSON, TOML or git+https catalog URL"><button class="primary">Open</button></form>
-<button id="local">Open folder</button><input type="file" webkitdirectory multiple hidden id="files">
-</header>
-<div id="notice" role="status" hidden></div>
-<main>
-<aside><div class="pair"><h2 id="library">Library</h2><small id="count"></small></div>
-<input id="search" placeholder="Search objects, brands, SKUs" aria-label="Search objects" type="search">
-<select id="collection" aria-label="Collection"></select>
-<div id="list"></div>
-</aside>
-<section aria-label="Model viewer">
-<div id="stage"></div>
-<div id="views"><button data-view="orbit" aria-pressed="true">Orbit</button><button data-view="front">Front</button><button data-view="top">Top</button></div>
-<span id="loading" role="status"></span>
-<div class="caption"><span>Drag to orbit · Scroll to zoom</span><button id="fit">Fit view</button></div>
-</section>
-<article><div class="pair"><b id="brand"></b><button id="reset">Reset</button></div><h2 id="name"></h2><p id="desc"></p>
-<div id="controls"></div>
-<dl id="meta"></dl>
-<a hidden id="store" rel="noopener noreferrer" target="_blank">View product ↗</a>
-</article>
-</main>
-<footer><button id="demo">Load demo</button><span id="source"></span><button id="copy">Copy link</button></footer>
-<script type="module" src="app.js"></script>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="referrer" content="no-referrer" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self'; connect-src 'self' https: blob: data:; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'"
+  />
+  <title>Object Catalog</title>
+  <link rel="stylesheet" href="style.css" />
+  <header>
+    <h1>
+      <svg
+        viewBox="0 0 32 32"
+        width="32"
+        height="32"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        aria-hidden="true"
+      >
+        <path d="M16 2 30 9v14l-14 7L2 23V9Zm0 28V16L2 9m14 7 14-7M9 5.5l14 7V20l-7 3.5-7-3.5v-7l14-7" /></svg
+      >Object Catalog
+    </h1>
+    <form id="open">
+      <input
+        id="url"
+        type="text"
+        required
+        aria-label="Catalog URL"
+        autocomplete="off"
+        placeholder="Paste a JSON, TOML or git+https catalog URL"
+      /><button class="primary">Add catalog</button>
+    </form>
+    <button id="local">Open folder</button><input type="file" webkitdirectory multiple hidden id="files" />
+  </header>
+  <div id="notice" role="status" hidden></div>
+  <main>
+    <aside>
+      <div class="pair">
+        <h2 id="library">Library</h2>
+        <small id="count"></small>
+      </div>
+      <div class="pair">
+        <select id="catalog" aria-label="Catalog"></select
+        ><button id="remove" title="Remove selected catalog" aria-label="Remove selected catalog">×</button>
+      </div>
+      <input
+        id="search"
+        placeholder="Search objects, brands, SKUs"
+        aria-label="Search objects"
+        type="search"
+      />
+      <select id="collection" aria-label="Collection"></select>
+      <details>
+        <summary>Filters</summary>
+        <div id="filters"></div>
+      </details>
+      <div id="list"></div>
+    </aside>
+    <section aria-label="Model viewer">
+      <div id="stage"></div>
+      <div id="views">
+        <button data-view="orbit" aria-pressed="true">Orbit</button><button data-view="front">Front</button
+        ><button data-view="top">Top</button>
+      </div>
+      <span id="loading" role="status"></span>
+      <div class="caption"><span>Drag to orbit · Scroll to zoom</span><button id="fit">Fit view</button></div>
+    </section>
+    <article>
+      <div class="pair"><b id="maker"></b><button id="reset">Reset</button></div>
+      <h2 id="name"></h2>
+      <p id="desc"></p>
+      <div id="variants"></div>
+      <div id="controls"></div>
+      <dl id="meta"></dl>
+      <a hidden id="store" rel="noopener noreferrer" target="_blank">View product ↗</a>
+    </article>
+  </main>
+  <footer>
+    <button id="demo">Starter catalog</button><span id="source" title="Catalog source"></span
+    ><button id="copy">Copy link</button>
+  </footer>
+  <script type="module" src="app.js"></script>
 </html>
